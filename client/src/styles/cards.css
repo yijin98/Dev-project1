@@ -1,0 +1,197 @@
+/* ---------- card faces ---------- */
+.card {
+  width: 76px;
+  height: 106px;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #ffffff 70%, #eef1f5);
+  border: 1px solid #c9d2dc;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  position: relative;
+  flex-shrink: 0;
+  display: inline-block;
+}
+.card.red {
+  color: #d62828;
+}
+.card.black {
+  color: #1c2430;
+}
+
+.card-corner {
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.card-corner em {
+  font-style: normal;
+  font-size: 15px;
+}
+
+.card-pip {
+  position: absolute;
+  bottom: 8px;
+  right: 9px;
+  font-size: 34px;
+}
+
+.card-joker {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  writing-mode: vertical-lr;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+
+.card-back {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.07) 0 6px, transparent 6px 12px),
+    linear-gradient(160deg, #3949ab, #1a237e);
+  border-color: #283593;
+}
+
+/* ---------- own hand ---------- */
+.hand {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  width: 0;
+  height: 110px;
+  z-index: 20;
+}
+
+.hand-card {
+  position: absolute;
+  left: -38px;
+  bottom: 0;
+  transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.3), box-shadow 0.22s;
+  transform-origin: 50% 100%;
+}
+.hand-card.clickable {
+  cursor: pointer;
+}
+.hand-card.clickable:hover {
+  box-shadow: 0 0 0 2px rgba(255, 213, 79, 0.7), 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+.card.selected {
+  box-shadow: 0 0 0 3px var(--gold), 0 0 24px rgba(255, 213, 79, 0.9), 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* deal-in: cards fly from the deck (top center) into the fan */
+.deal-in {
+  animation: deal-in 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+@keyframes deal-in {
+  from {
+    transform: translate(-30px, -52vh) rotateY(180deg) scale(0.45);
+    opacity: 0;
+  }
+}
+
+/* ---------- opponent stacks ---------- */
+.opp-hand {
+  position: relative;
+  height: 74px;
+  width: 130px;
+}
+.opp-card {
+  position: absolute;
+  width: 50px;
+  height: 70px;
+  border-radius: 6px;
+}
+.opp-count {
+  position: absolute;
+  right: -14px;
+  bottom: -6px;
+  background: var(--gold-deep);
+  color: #4e2c00;
+  font-weight: 800;
+  font-size: 14px;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- played / misc sizes ---------- */
+.trick-card {
+  position: absolute;
+  width: 56px;
+  height: 78px;
+  border-radius: 6px;
+}
+.trick-card .card-pip {
+  font-size: 24px;
+  bottom: 5px;
+  right: 6px;
+}
+.trick-card .card-corner {
+  font-size: 15px;
+}
+.trick-card .card-corner em {
+  font-size: 12px;
+}
+.trick-card .card-joker {
+  font-size: 15px;
+}
+
+.bottom-card {
+  width: 46px;
+  height: 64px;
+  border-radius: 5px;
+}
+.bottom-card .card-pip {
+  font-size: 20px;
+  bottom: 4px;
+  right: 5px;
+}
+.bottom-card .card-corner {
+  font-size: 13px;
+}
+.bottom-card .card-corner em {
+  font-size: 10px;
+}
+.bottom-card .card-joker {
+  font-size: 12px;
+}
+.bottom-card.revealed {
+  animation: flip-reveal 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+@keyframes flip-reveal {
+  from {
+    transform: rotateY(180deg) scale(1.4);
+  }
+}
+
+.mini-card {
+  width: 34px;
+  height: 48px;
+  border-radius: 4px;
+}
+.mini-card .card-pip {
+  display: none;
+}
+.mini-card .card-corner {
+  font-size: 11px;
+  top: 3px;
+  left: 4px;
+}
+.mini-card .card-corner em {
+  font-size: 9px;
+}
+.mini-card .card-joker {
+  font-size: 9px;
+  letter-spacing: 0;
+}

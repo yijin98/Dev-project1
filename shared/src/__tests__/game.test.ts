@@ -134,7 +134,7 @@ describe('bidding: half / full / pass / kick', () => {
     expect(s.phase).toBe('playing');
     expect(s.landlordSeat).toBe(forced);
     expect(s.baseScore).toBe(1);
-    expect(s.players[forced].hand).toHaveLength(20);
+    expect(s.players[forced]!.hand).toHaveLength(20);
   });
 });
 

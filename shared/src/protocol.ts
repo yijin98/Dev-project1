@@ -55,12 +55,11 @@ export interface ServerToClientEvents {
   'room:closed': (p: { reason: string }) => void;
   'match:status': (p: { queued: number; position: number }) => void;
   /**
-   * Authoritative redacted snapshot, pushed after every state change and on
-   * sync requests. The client hard-resets its store from this — events below
-   * only drive animations and banners, never state.
+   * Authoritative redacted snapshot pushed after every state change and on
+   * sync requests. The client hard-resets its store from `view`; `events`
+   * only drive animations and banners, never state (empty on resync).
    */
-  'game:view': (view: PlayerViewState) => void;
-  'game:events': (p: { events: GameEvent[]; stateVersion: number }) => void;
+  'game:update': (p: { view: PlayerViewState; events: GameEvent[] }) => void;
   'game:turn': (p: { seat: number; deadline: number }) => void;
   'player:connection': (p: { seat: number; status: 'connected' | 'reconnecting' | 'bot' }) => void;
   'error:msg': (p: { code: string; message: string }) => void;
