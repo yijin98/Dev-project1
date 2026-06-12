@@ -1,0 +1,21 @@
+{
+  "name": "ddz",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev -w @ddz/server\" \"npm run dev -w @ddz/client\"",
+    "test": "npm run test -w @ddz/shared",
+    "typecheck": "npm run typecheck -w @ddz/shared && npm run typecheck -w @ddz/server && npm run typecheck -w @ddz/client",
+    "build": "npm run typecheck && npm run build -w @ddz/client",
+    "start": "npm run start -w @ddz/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.2"
+  }
+}
